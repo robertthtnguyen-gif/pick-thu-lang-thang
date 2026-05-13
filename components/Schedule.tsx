@@ -1,6 +1,72 @@
 import type { Lang } from "@/app/HomeClient";
 import type { ScheduleSession } from "@prisma/client";
 
+function PinIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </svg>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </svg>
+  );
+}
+
+function LevelIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"/>
+      <line x1="12" y1="20" x2="12" y2="4"/>
+      <line x1="6" y1="20" x2="6" y2="14"/>
+    </svg>
+  );
+}
+
+function SunIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="4"/>
+      <line x1="12" y1="20" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/>
+      <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="4" y2="12"/>
+      <line x1="20" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/>
+      <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  );
+}
+
+function SparkleIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+    </svg>
+  );
+}
+
+const SESSION_ICON_MAP: Record<string, React.ReactElement> = {
+  "☀️": <SunIcon />,
+  "🌙": <MoonIcon />,
+  "✨": <SparkleIcon />,
+};
+
 const t = {
   en: { section: "SCHEDULE", sub: "Upcoming sessions", viewFull: "VIEW FULL CALENDAR →", viewDetails: "VIEW DETAILS →" },
   vi: { section: "LỊCH CHƠI", sub: "Các buổi sắp tới", viewFull: "XEM TOÀN BỘ LỊCH →", viewDetails: "XEM CHI TIẾT →" },
@@ -37,22 +103,22 @@ export default function Schedule({ lang, data }: Props) {
                       <span className="bg-pickle text-forest text-[11px] font-body font-900 px-2.5 py-1 rounded-full uppercase">
                         {isEn ? s.dayEn : s.dayVi}
                       </span>
-                      <span className="text-2xl">{s.icon}</span>
+                      <span className="text-forest/60">{SESSION_ICON_MAP[s.icon] ?? <span className="text-2xl">{s.icon}</span>}</span>
                     </div>
                     <h3 className="font-body font-900 text-forest text-lg leading-tight mb-3">
                       {isEn ? s.titleEn : s.titleVi}
                     </h3>
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2 text-forest/70 text-sm">
-                        <span className="text-base">📍</span>
+                        <span className="shrink-0"><PinIcon /></span>
                         <span className="font-body font-600">{s.location}</span>
                       </div>
                       <div className="flex items-center gap-2 text-forest/70 text-sm">
-                        <span className="text-base">🕐</span>
+                        <span className="shrink-0"><ClockIcon /></span>
                         <span className="font-body font-600">{isEn ? s.timeEn : s.timeVi}</span>
                       </div>
                       <div className="flex items-center gap-2 text-forest/70 text-sm">
-                        <span className="text-base">📊</span>
+                        <span className="shrink-0"><LevelIcon /></span>
                         <span className="font-body font-600">{isEn ? s.levelEn : s.levelVi}</span>
                       </div>
                     </div>

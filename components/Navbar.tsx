@@ -41,9 +41,13 @@ export default function Navbar({ lang, setLang }: Props) {
                 Pickleball Club
               </div>
             </div>
-            <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-yellow-accent border-2 border-forest flex items-center justify-center ml-1">
-              <span className="text-xs md:text-sm">🏓</span>
-            </div>
+            <svg className="w-9 h-9 md:w-11 md:h-11 ml-1 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="20" fill="#F5C842" stroke="#1C3A2B" strokeWidth="2.5"/>
+              <circle cx="15" cy="16" r="3" fill="#1C3A2B"/>
+              <circle cx="29" cy="16" r="3" fill="#1C3A2B"/>
+              <circle cx="22" cy="28" r="3" fill="#1C3A2B"/>
+              <path d="M10 22 Q22 18 34 22" stroke="#1C3A2B" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+            </svg>
           </a>
 
           {/* Desktop nav */}

@@ -30,11 +30,10 @@ export default function Hero({ lang, data }: Props) {
   return (
     <section id="hero" className="relative w-full overflow-hidden" style={{ minHeight: "520px" }}>
       <div
-        className="absolute inset-0 bg-gradient-to-br from-forest via-forest-light to-[#3a6b50]"
+        className="absolute inset-0"
         style={{ backgroundImage: `url('${imageUrl}')`, backgroundSize: "cover", backgroundPosition: "center" }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-forest/90 via-forest/60 to-forest/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-forest/90 via-forest/55 to-forest/10" />
       </div>
 
       <div className="absolute bottom-0 left-0 right-0">
