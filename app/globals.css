@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #F5F0E8;
+  --cream-dark: #EDE8DC;
+  --forest: #1C3A2B;
+  --forest-light: #2A5240;
+  --pickle: #D4E157;
+  --pickle-dark: #BDD139;
+  --yellow: #F5C842;
+  --yellow-dark: #E0B530;
+  --warm-white: #FDFAF4;
+}
+
+@layer base {
+  body {
+    background-color: var(--cream);
+    color: var(--forest);
+  }
+}
+
+@layer utilities {
+  .bg-cream { background-color: var(--cream); }
+  .bg-cream-dark { background-color: var(--cream-dark); }
+  .bg-forest { background-color: var(--forest); }
+  .bg-forest-light { background-color: var(--forest-light); }
+  .bg-pickle { background-color: var(--pickle); }
+  .bg-pickle-dark { background-color: var(--pickle-dark); }
+  .bg-yellow-accent { background-color: var(--yellow); }
+  .text-forest { color: var(--forest); }
+  .text-forest-light { color: var(--forest-light); }
+  .text-pickle { color: var(--pickle); }
+  .text-yellow-accent { color: var(--yellow); }
+  .border-forest { border-color: var(--forest); }
+  .border-pickle { border-color: var(--pickle); }
+  .font-marker { font-family: 'Permanent Marker', cursive; }
+  .font-pacifico { font-family: 'Pacifico', cursive; }
+  .font-body { font-family: 'Nunito', sans-serif; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--forest); border-radius: 3px; }
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Section padding utility */
+.section-pad { padding: 4rem 1.5rem; }
+
+@media (min-width: 768px) {
+  .section-pad { padding: 5rem 2rem; }
+}

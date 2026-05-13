@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Hero {
+  id       Int     @id @default(autoincrement())
+  imageUrl String?
+  line1En  String  @default("GOOD GAMES.")
+  line2En  String  @default("BAD JOKES.")
+  subEn    String  @default("Sydney based. Friends first.")
+  sub2En   String  @default("Pickleball always.")
+  badgeEn  String  @default("DINKS, DRINKS & CHAOS")
+  line1Vi  String  @default("CHƠI ĐỈNH.")
+  line2Vi  String  @default("JOKE DỞ.")
+  subVi    String  @default("Gốc Sydney. Bạn bè là trên hết.")
+  sub2Vi   String  @default("Pickleball mãi mãi.")
+  badgeVi  String  @default("DINK, NHẬU & LOẠN")
+
+  @@map("hero")
+}
+
+model Announcement {
+  id        Int      @id @default(autoincrement())
+  tagEn     String?
+  tagVi     String?
+  icon      String
+  titleEn   String
+  titleVi   String
+  bodyEn    String
+  bodyVi    String
+  ctaEn     String?
+  ctaVi     String?
+  imageSrc  String?
+  imageAlt  String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@map("announcements")
+}
+
+model ScheduleSession {
+  id        Int    @id @default(autoincrement())
+  dayEn     String
+  dayVi     String
+  dayFullEn String
+  dayFullVi String
+  titleEn   String
+  titleVi   String
+  location  String
+  timeEn    String
+  timeVi    String
+  levelEn   String
+  levelVi   String
+  icon      String
+  order     Int    @default(0)
+
+  @@map("schedule_sessions")
+}
+
+model Member {
+  id         Int     @id @default(autoincrement())
+  nicknameEn String
+  nicknameVi String
+  descEn     String
+  descVi     String
+  emoji      String
+  hat        String
+  imageSrc   String?
+  order      Int     @default(0)
+
+  @@map("members")
+}
+
+model GalleryPhoto {
+  id     Int     @id @default(autoincrement())
+  src    String
+  altEn  String
+  altVi  String?
+  aspect String  @default("square")
+  order  Int     @default(0)
+
+  @@map("gallery_photos")
+}

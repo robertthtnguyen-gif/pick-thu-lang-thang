@@ -1,0 +1,43 @@
+"use client";
+
+import { useState } from "react";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Announcements from "@/components/Announcements";
+import Schedule from "@/components/Schedule";
+import Members from "@/components/Members";
+import Gallery from "@/components/Gallery";
+import Footer from "@/components/Footer";
+import type {
+  Hero as HeroData,
+  Announcement,
+  ScheduleSession,
+  Member,
+  GalleryPhoto,
+} from "@prisma/client";
+
+export type Lang = "en" | "vi";
+
+interface Props {
+  hero: HeroData | null;
+  announcements: Announcement[];
+  sessions: ScheduleSession[];
+  members: Member[];
+  photos: GalleryPhoto[];
+}
+
+export default function HomeClient({ hero, announcements, sessions, members, photos }: Props) {
+  const [lang, setLang] = useState<Lang>("en");
+
+  return (
+    <main className="bg-cream min-h-screen font-body">
+      <Navbar lang={lang} setLang={setLang} />
+      <Hero lang={lang} data={hero} />
+      <Announcements lang={lang} data={announcements} />
+      <Schedule lang={lang} data={sessions} />
+      <Members lang={lang} data={members} />
+      <Gallery lang={lang} data={photos} />
+      <Footer lang={lang} />
+    </main>
+  );
+}
