@@ -19,9 +19,9 @@ const config: Config = {
         "warm-white": "#FDFAF4",
       },
       fontFamily: {
-        marker: ["'Permanent Marker'", "cursive"],
-        pacifico: ["'Pacifico'", "cursive"],
-        body: ["'Nunito'", "sans-serif"],
+        display: ["'Bebas Neue'", "sans-serif"],
+        marker:  ["'Permanent Marker'", "cursive"],
+        body:    ["'Nunito'", "sans-serif"],
       },
       fontWeight: {
         "600": "600",

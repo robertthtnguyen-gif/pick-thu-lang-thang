@@ -30,8 +30,8 @@ export default function HomeClient({ hero, announcements, sessions, members, pho
   const [lang, setLang] = useState<Lang>("en");
 
   return (
-    <main className="bg-cream min-h-screen font-body">
-      <Navbar lang={lang} setLang={setLang} />
+    <main className="bg-cream min-h-screen font-body max-w-[1440px] mx-auto overflow-hidden">
+      <Navbar lang={lang} setLang={setLang} logoUrl={hero?.logoUrl} />
       <Hero lang={lang} data={hero} />
       <Announcements lang={lang} data={announcements} />
       <Schedule lang={lang} data={sessions} />

@@ -26,8 +26,9 @@ type Member = {
   emoji: string; hat: string; imageSrc?: string | null; order: number;
 };
 type Photo = {
-  id: number; src: string; altEn: string; altVi?: string | null; aspect: string; order: number;
+  id: number; src: string; altEn: string; altVi?: string | null; aspect: string; category: string; order: number;
 };
+type Category = { id: number; name: string; order: number };
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
@@ -248,7 +249,6 @@ function AnnouncementsSection() {
     <div className="space-y-6">
       <SectionHeader title="Announcements" count={items.length} />
 
-      {/* Existing items */}
       <div className="space-y-2">
         {items.map(item => (
           <div key={item.id} className="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3">
@@ -267,7 +267,6 @@ function AnnouncementsSection() {
         ))}
       </div>
 
-      {/* Form */}
       <div className="border border-gray-200 rounded-2xl p-5 space-y-4">
         <h3 className="text-sm font-bold text-gray-700">{editing ? "Edit announcement" : "Add announcement"}</h3>
 
@@ -515,14 +514,48 @@ function MembersSection() {
 
 function GallerySection() {
   const [photos, setPhotos] = useState<Photo[]>([]);
+  const [dbCategories, setDbCategories] = useState<Category[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [newCategory, setNewCategory] = useState("");
+  const [uploadCategory, setUploadCategory] = useState("");
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editCategory, setEditCategory] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
   async function load() {
     const data = await fetch("/api/admin/gallery").then(r => r.json());
     setPhotos(data);
   }
-  useEffect(() => { load(); }, []);
+  async function loadCategories() {
+    const data = await fetch("/api/admin/gallery-categories").then(r => r.json());
+    setDbCategories(data);
+  }
+  useEffect(() => { load(); loadCategories(); }, []);
+
+  const categoryNames = dbCategories.map(c => c.name);
+
+  async function addCategory() {
+    const trimmed = newCategory.trim();
+    if (!trimmed || categoryNames.includes(trimmed)) return;
+    const res = await fetch("/api/admin/gallery-categories", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: trimmed }),
+    });
+    if (res.ok) {
+      setUploadCategory(trimmed);
+      setActiveCategory(trimmed);
+      setNewCategory("");
+      loadCategories();
+    }
+  }
+
+  async function deleteCategory(id: number, name: string) {
+    if (!confirm(`Delete category "${name}"?`)) return;
+    await fetch(`/api/admin/gallery-categories/${id}`, { method: "DELETE" });
+    loadCategories();
+  }
 
   async function handleFiles(files: FileList) {
     setUploading(true);
@@ -539,7 +572,7 @@ function GallerySection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           src: url, altEn: file.name.replace(/\.[^.]+$/, ""),
-          aspect: "square", order: photos.length + i,
+          aspect: "square", category: uploadCategory, order: photos.length + i,
         }),
       });
     }
@@ -553,16 +586,83 @@ function GallerySection() {
     load();
   }
 
+  async function saveCategory(id: number) {
+    await fetch(`/api/admin/gallery/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ category: editCategory }),
+    });
+    setEditingId(null);
+    load();
+  }
+
+  const filtered = activeCategory === "all" ? photos : photos.filter(p => p.category === activeCategory);
+
   return (
     <div className="space-y-6">
       <SectionHeader title="Gallery" count={photos.length} />
 
-      <button
-        onClick={() => inputRef.current?.click()}
-        className="bg-[#2D5016] text-white text-sm rounded-xl px-5 py-2.5 hover:bg-[#3a6b1e] transition"
-      >
-        {uploading ? "Uploading…" : "+ Upload photos"}
-      </button>
+      {/* Category manager */}
+      <div className="bg-gray-50 rounded-xl p-4 space-y-3">
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Categories</p>
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => setActiveCategory("all")}
+            className={`text-xs px-3 py-1 rounded-full border transition ${activeCategory === "all" ? "bg-[#2D5016] text-white border-[#2D5016]" : "bg-white text-gray-600 border-gray-200 hover:border-[#2D5016]"}`}
+          >
+            All photos
+          </button>
+          {dbCategories.map(cat => (
+            <div key={cat.id} className="flex items-center gap-0.5">
+              <button
+                onClick={() => setActiveCategory(cat.name)}
+                className={`text-xs px-3 py-1 rounded-l-full border transition ${activeCategory === cat.name ? "bg-[#2D5016] text-white border-[#2D5016]" : "bg-white text-gray-600 border-gray-200 hover:border-[#2D5016]"}`}
+              >
+                {cat.name} ({photos.filter(p => p.category === cat.name).length})
+              </button>
+              <button
+                onClick={() => deleteCategory(cat.id, cat.name)}
+                className="text-xs px-2 py-1 rounded-r-full border border-l-0 border-gray-200 bg-white text-red-400 hover:bg-red-50 transition"
+                title="Delete category"
+              >
+                ×
+              </button>
+            </div>
+          ))}
+        </div>
+        <div className="flex gap-2">
+          <input
+            value={newCategory}
+            onChange={e => setNewCategory(e.target.value)}
+            onKeyDown={e => e.key === "Enter" && addCategory()}
+            placeholder="New category name…"
+            className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2D5016]/20"
+          />
+          <button onClick={addCategory} className="bg-[#2D5016] text-white text-sm rounded-lg px-4 py-1.5 hover:bg-[#3a6b1e] transition">
+            + Add
+          </button>
+        </div>
+      </div>
+
+      {/* Upload */}
+      <div className="flex items-center gap-3">
+        <select
+          value={uploadCategory}
+          onChange={e => setUploadCategory(e.target.value)}
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2D5016]/20"
+        >
+          <option value="">No category</option>
+          {categoryNames.map(cat => (
+            <option key={cat} value={cat}>{cat}</option>
+          ))}
+        </select>
+        <button
+          onClick={() => inputRef.current?.click()}
+          className="bg-[#2D5016] text-white text-sm rounded-xl px-5 py-2.5 hover:bg-[#3a6b1e] transition"
+        >
+          {uploading ? "Uploading…" : "+ Upload photos"}
+        </button>
+      </div>
       <input
         ref={inputRef}
         type="file"
@@ -572,16 +672,53 @@ function GallerySection() {
         onChange={e => { if (e.target.files?.length) handleFiles(e.target.files); }}
       />
 
+      {/* Photo grid */}
       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-        {photos.map(photo => (
+        {filtered.map(photo => (
           <div key={photo.id} className="relative group aspect-square">
             <img src={photo.src} alt={photo.altEn} className="w-full h-full object-cover rounded-xl" />
-            <button
-              onClick={() => del(photo.id)}
-              className="absolute top-1 right-1 bg-red-500 text-white text-[10px] rounded-full w-5 h-5 hidden group-hover:flex items-center justify-center"
-            >
-              ×
-            </button>
+
+            {photo.category && (
+              <span className="absolute bottom-1 left-1 bg-black/60 text-white text-[9px] px-1.5 py-0.5 rounded-full">
+                {photo.category}
+              </span>
+            )}
+
+            <div className="absolute inset-0 bg-black/40 rounded-xl opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center gap-1.5 p-2">
+              {editingId === photo.id ? (
+                <div className="w-full space-y-1" onClick={e => e.stopPropagation()}>
+                  <select
+                    value={editCategory}
+                    onChange={e => setEditCategory(e.target.value)}
+                    className="w-full text-xs rounded px-1.5 py-1 focus:outline-none"
+                  >
+                    <option value="">No category</option>
+                    {categoryNames.map(cat => (
+                      <option key={cat} value={cat}>{cat}</option>
+                    ))}
+                  </select>
+                  <div className="flex gap-1">
+                    <button onClick={() => saveCategory(photo.id)} className="flex-1 bg-green-500 text-white text-[9px] rounded py-0.5">Save</button>
+                    <button onClick={() => setEditingId(null)} className="flex-1 bg-gray-400 text-white text-[9px] rounded py-0.5">Cancel</button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <button
+                    onClick={() => { setEditingId(photo.id); setEditCategory(photo.category || ""); }}
+                    className="bg-white/90 text-gray-800 text-[10px] rounded-full px-2.5 py-0.5 w-full text-center"
+                  >
+                    ✎ Category
+                  </button>
+                  <button
+                    onClick={() => del(photo.id)}
+                    className="bg-red-500 text-white text-[10px] rounded-full px-2.5 py-0.5 w-full text-center"
+                  >
+                    × Remove
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         ))}
       </div>
@@ -605,7 +742,6 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F0E8]">
-      {/* Header */}
       <div className="bg-[#2D5016] text-white px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-xl">🏓</span>
@@ -621,7 +757,6 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {/* Tabs */}
       <div className="border-b border-gray-200 bg-white px-6 flex gap-1 overflow-x-auto">
         {TABS.map(t => (
           <button
@@ -638,7 +773,6 @@ export default function AdminPage() {
         ))}
       </div>
 
-      {/* Content */}
       <div className="max-w-4xl mx-auto px-6 py-8">
         {tab === "Hero" && <HeroSection />}
         {tab === "Announcements" && <AnnouncementsSection />}

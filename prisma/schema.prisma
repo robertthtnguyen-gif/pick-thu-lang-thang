@@ -9,6 +9,7 @@ datasource db {
 
 model Hero {
   id       Int     @id @default(autoincrement())
+  logoUrl  String?
   imageUrl String?
   line1En  String  @default("GOOD GAMES.")
   line2En  String  @default("BAD JOKES.")
@@ -76,13 +77,22 @@ model Member {
   @@map("members")
 }
 
+model GalleryCategory {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  order Int    @default(0)
+
+  @@map("gallery_categories")
+}
+
 model GalleryPhoto {
-  id     Int     @id @default(autoincrement())
-  src    String
-  altEn  String
-  altVi  String?
-  aspect String  @default("square")
-  order  Int     @default(0)
+  id       Int     @id @default(autoincrement())
+  src      String
+  altEn    String
+  altVi    String?
+  aspect   String  @default("square")
+  category String  @default("")
+  order    Int     @default(0)
 
   @@map("gallery_photos")
 }
