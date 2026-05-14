@@ -14,6 +14,7 @@ import type {
   ScheduleSession,
   Member,
   GalleryPhoto,
+  GalleryCategory,
 } from "@prisma/client";
 
 export type Lang = "en" | "vi";
@@ -24,9 +25,10 @@ interface Props {
   sessions: ScheduleSession[];
   members: Member[];
   photos: GalleryPhoto[];
+  categories: GalleryCategory[];
 }
 
-export default function HomeClient({ hero, announcements, sessions, members, photos }: Props) {
+export default function HomeClient({ hero, announcements, sessions, members, photos, categories }: Props) {
   const [lang, setLang] = useState<Lang>("en");
 
   return (
@@ -36,7 +38,7 @@ export default function HomeClient({ hero, announcements, sessions, members, pho
       <Announcements lang={lang} data={announcements} />
       <Schedule lang={lang} data={sessions} />
       <Members lang={lang} data={members} />
-      <Gallery lang={lang} data={photos} />
+      <Gallery lang={lang} data={photos} categories={categories} />
       <Footer lang={lang} />
     </main>
   );
