@@ -67,9 +67,9 @@ export default function Gallery({ lang, data, categories }: Props) {
             No photos yet — upload some via admin
           </div>
         ) : showFlat ? (
-          <div className="flex gap-3" style={{ height: "580px" }}>
+          <div className="flex flex-col md:flex-row gap-3 md:h-[580px]">
             {flatFirst && (
-              <div className="relative overflow-hidden rounded-3xl bg-forest/5 cursor-pointer group shrink-0" style={{ width: "55%" }}>
+              <div className="relative overflow-hidden rounded-3xl bg-forest/5 cursor-pointer group md:shrink-0 md:w-[55%] h-[280px] md:h-auto">
                 <img
                   src={flatFirst.src}
                   alt={isEn ? flatFirst.altEn : (flatFirst.altVi || flatFirst.altEn)}
@@ -113,7 +113,7 @@ export default function Gallery({ lang, data, categories }: Props) {
                     <div className="flex-1 h-px bg-forest/10 ml-2" />
                   </div>
 
-                  <div className="grid grid-cols-4 gap-3" style={{ height: "220px" }}>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3" style={{ height: "220px" }}>
                     {preview.map((p, i) => (
                       <div
                         key={p.id}
