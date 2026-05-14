@@ -28,20 +28,18 @@ export default function Navbar({ lang, setLang }: Props) {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <a href="#hero" className="flex items-center gap-2 shrink-0">
-            <div className="relative">
-              <span className="font-marker text-forest text-xl md:text-2xl leading-none">
-                Pick<br />Thu<span className="text-yellow-accent">–</span>
-              </span>
-            </div>
-            <div>
-              <div className="font-marker text-forest text-xl md:text-2xl leading-none">
+            <div className="leading-none">
+              <div className="font-marker text-forest text-2xl md:text-3xl leading-none">
+                Pick Thu<span className="text-yellow-accent">–</span>
+              </div>
+              <div className="font-marker text-forest text-2xl md:text-3xl leading-none">
                 Lang Thang
               </div>
-              <div className="text-[9px] md:text-[10px] font-body font-800 tracking-widest text-forest/60 uppercase">
+              <div className="text-[9px] font-body font-800 tracking-[0.2em] text-forest/50 uppercase mt-0.5">
                 Pickleball Club
               </div>
             </div>
-            <svg className="w-9 h-9 md:w-11 md:h-11 ml-1 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg className="w-10 h-10 md:w-12 md:h-12 ml-1 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="22" cy="22" r="20" fill="#F5C842" stroke="#1C3A2B" strokeWidth="2.5"/>
               <circle cx="15" cy="16" r="3" fill="#1C3A2B"/>
               <circle cx="29" cy="16" r="3" fill="#1C3A2B"/>

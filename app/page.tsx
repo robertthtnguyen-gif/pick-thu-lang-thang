@@ -1,6 +1,8 @@
 import { db } from "@/lib/db";
 import HomeClient from "./HomeClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function Page() {
   const [hero, announcements, sessions, members, photos] = await Promise.all([
     db.hero.findFirst(),
